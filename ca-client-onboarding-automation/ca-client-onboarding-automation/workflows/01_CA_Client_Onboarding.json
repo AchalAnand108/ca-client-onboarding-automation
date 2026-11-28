@@ -1,0 +1,755 @@
+{
+  "name": "CA Client Onboarding",
+  "nodes": [
+    {
+      "parameters": {
+        "authentication": "n8nUserAuth",
+        "requireExecuteAccess": true,
+        "formTitle": "Client Onboarding Form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "What is your name ?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "E-mail Address",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone Number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Business Information"
+            },
+            {
+              "fieldLabel": "Business Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Proprietorship"
+                  },
+                  {
+                    "option": "Partnership"
+                  },
+                  {
+                    "option": "LLP"
+                  },
+                  {
+                    "option": "Private Limited Company"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Service Required",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "GST Registration"
+                  },
+                  {
+                    "option": "Income Tax Filing"
+                  },
+                  {
+                    "option": "GST Return Filing"
+                  },
+                  {
+                    "option": "Bookkeeping"
+                  },
+                  {
+                    "option": "Company Registration"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "PAN"
+            },
+            {
+              "fieldLabel": "GST Number"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -1440,
+        -144
+      ],
+      "id": "3476438a-72c4-4ecf-92a0-f5531896a19d",
+      "name": "Client Onboarding form"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fedea892-3be4-486a-adc7-899fb8e1f85c",
+              "name": "Client_ID",
+              "value": "=CL-{{ $now.toMillis() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -1232,
+        -144
+      ],
+      "id": "8e0a09d3-382a-4ff8-8972-fce56cbbe97a",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Client Onboarding form').item.json['Service Required'] }}",
+                    "rightValue": "=GST Registration",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "ac922dfc-4128-48a2-8217-bf1867b0a8e0"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "96f3daa0-cdaf-4995-85c7-f28f1d3ebd0b",
+                    "leftValue": "={{ $('Client Onboarding form').item.json['Service Required'] }}",
+                    "rightValue": "=Income Tax Filing",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "dd123360-6da0-427a-b716-472f11e6dcf5",
+                    "leftValue": "={{ $('Client Onboarding form').item.json['Service Required'] }}",
+                    "rightValue": "GST Return Filing",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "70796d94-537c-449f-96de-e38e62717dce",
+                    "leftValue": "={{ $('Client Onboarding form').item.json['Service Required'] }}",
+                    "rightValue": "Bookkeeping",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "cc88b168-b63a-4bc4-89c4-4cb1141bf2e5",
+                    "leftValue": "={{ $('Client Onboarding form').item.json['Service Required'] }}",
+                    "rightValue": "Company Registration",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -992,
+        -192
+      ],
+      "id": "457c5012-42af-4982-8b4b-5bbd42636a2d",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3ff73c8f-83f2-42f2-844e-3194020c6278",
+              "name": "documents_required",
+              "value": "PAN Card, Aadhaar Card, Business Address Proof, Bank Statement, Photograph",
+              "type": "string"
+            },
+            {
+              "id": "beb59ba6-458e-488b-a720-7054caa4d61b",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -416,
+        -496
+      ],
+      "id": "178295d5-eb58-499c-abe3-d0322c2173d5",
+      "name": "GST Document Checklist"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "CA Client Onboarding Database"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Client ID": "={{ $('Edit Fields').item.json.Client_ID }}",
+            "Name": "={{ $('Client Onboarding form').item.json['What is your name ?'] }}",
+            "Email": "={{ $('Client Onboarding form').item.json['E-mail Address'] }}",
+            "Phone": "={{ $('Client Onboarding form').item.json['Phone Number'] }}",
+            "Business": "={{ $('Client Onboarding form').item.json['Business Information'] }}",
+            "Business Type": "={{ $('Client Onboarding form').item.json['Business Type'] }}",
+            "Service": "={{ $('Client Onboarding form').item.json['Service Required'] }}",
+            "PAN": "={{ $('Client Onboarding form').item.json.PAN }}",
+            "Status": "New",
+            "Documents Recived": "=0",
+            "Reminder Count": "0",
+            "Onboarding Status": "Pending",
+            "Documents Required": "={{ $json.documents_required }}",
+            "Created At": "={{ $now }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Client ID",
+              "displayName": "Client ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Business",
+              "displayName": "Business",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Business Type",
+              "displayName": "Business Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "PAN",
+              "displayName": "PAN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Documents Required",
+              "displayName": "Documents Required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Documents Recived",
+              "displayName": "Documents Recived",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Reminder Count",
+              "displayName": "Reminder Count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last Reminder",
+              "displayName": "Last Reminder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Onboarding Status",
+              "displayName": "Onboarding Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        64,
+        -144
+      ],
+      "id": "c77f546d-74a2-425a-9a96-64caafa5769e",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "sendTo": "=YOUR_EMAIL_ADDRESS",
+        "subject": "=Welcome to  {{ $json.Business }} -Documents required",
+        "message": "=Hi  {{ $json.Name }}\nWelcome!\n\nWe have received your onboarding information form {{ $json.Service }}.\n\nTo proceed, please provide the following documents:\n\n1. PAN Card\n2. Aadhaar Card\n3. Business Address Proof\n4. Bank Statement\n5. Photograph\n\nPlease submit the required documents through the document submission form.\n\nIf you have any questions, please contact us.\n\nRegards,\nNeuralSheep LM\nCA Client Onboarding Team",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        320,
+        -144
+      ],
+      "id": "78efb36c-0f19-4169-ad68-985d58989338",
+      "name": "Send a message"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1e34ac7d-c955-4d73-9fd5-6e4eb9e58f27",
+              "name": "documents_required",
+              "value": "PAN Card, Aadhaar Card, Form 16, Bank Statement, Investment Proof",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -416,
+        -320
+      ],
+      "id": "b9f0db5e-604c-4522-b16b-b8affab7ddbe",
+      "name": "Income Tax Filing"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7e41a663-ce62-45fe-95a4-2e9dab0d2c6a",
+              "name": "documents_required",
+              "value": "GST Registration Certificate, Sales Invoices, Purchase Invoices, Credit/Debit Notes, Bank Statement, Previous GST Return Details",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -416,
+        -144
+      ],
+      "id": "d7911099-d77d-42f3-aba5-e666e100980a",
+      "name": "GST Return Filing"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8949c335-a905-4919-a468-a813bea589fa",
+              "name": "documents_required",
+              "value": "Bank Statements, Sales Invoices, Purchase Invoices, Expense Bills/Receipts, GST Data, Credit/Debit Notes, Previous Books/Trial Balance",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -416,
+        32
+      ],
+      "id": "7e843398-0d35-4a24-b027-e44ccf1f396d",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "chatId": "6490409405",
+        "text": "=🔔 New Client Onboarding \n\nClient ID: {{ $('Append row in sheet').item.json['Client ID'] }}\nName:  {{ $('Append row in sheet').item.json.Name }}\nBusiness: {{ $('Append row in sheet').item.json.Business }}\nService: {{ $('Append row in sheet').item.json.Service }}\nStatus: New  \n\nThe client has successfully submitted the onboarding form.\n\nPlease review the client details and required documents.  \n\nCA Client Onboarding Automation",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        496,
+        -144
+      ],
+      "id": "1072f101-7203-4d6f-9b34-d59ef489142f",
+      "name": "Send a text message"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e774d427-673f-451c-92e3-72e614f38a65",
+              "name": "documents_required",
+              "value": "Director PAN Card, Director Aadhaar Card, Director Address Proof, Photograph, Registered Office Address Proof, Rent Agreement / Ownership Proof, Property Owner NOC, Recent Utility Bill, Proposed Company Name, Digital Signature Certificate (DSC)",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -416,
+        224
+      ],
+      "id": "9b5032c5-8e8b-4384-9744-967878904207",
+      "name": "Company Registration"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Client Onboarding form": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "GST Document Checklist",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Income Tax Filing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GST Return Filing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Company Registration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GST Document Checklist": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Income Tax Filing": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GST Return Filing": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Registration": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}
